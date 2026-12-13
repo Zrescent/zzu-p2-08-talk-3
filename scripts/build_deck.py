@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -474,31 +473,19 @@ def render_pdf(pptx_path: Path, pdf_path: Path, work_dir: Path) -> dict[str, Any
     render_dir = work_dir / "render"
     render_dir.mkdir(parents=True, exist_ok=True)
     libreoffice = find_libreoffice()
-    if libreoffice:
-        profile = work_dir / "libreoffice-profile"
-        profile.mkdir(parents=True, exist_ok=True)
-        run_command([
-            libreoffice, "--headless", f"-env:UserInstallation={profile.resolve().as_uri()}",
-            "--convert-to", "pdf:impress_pdf_Export", "--outdir", str(render_dir), str(pptx_path),
-        ])
-        produced = render_dir / f"{pptx_path.stem}.pdf"
-        require(produced.is_file(), "LibreOffice did not produce the expected PDF")
-        shutil.copy2(produced, pdf_path)
-        version = run_command([libreoffice, "--version"], timeout=30).stdout.strip()
-        return {"renderer": "LibreOffice Impress", "version": version, "pdf": str(pdf_path)}
-    if os.name == "nt":
-        shell = shutil.which("powershell") or shutil.which("pwsh")
-        script = Path(__file__).resolve().with_name("render_powerpoint.ps1")
-        if shell and script.is_file():
-            diagnostics = work_dir / "powerpoint-render.json"
-            run_command([
-                shell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script),
-                "-PptxPath", str(pptx_path), "-PdfPath", str(pdf_path),
-                "-DiagnosticsPath", str(diagnostics),
-            ])
-            require(pdf_path.is_file(), "PowerPoint did not produce the expected PDF")
-            return json.loads(diagnostics.read_text(encoding="utf-8"))
-    raise TalkError("No supported renderer found: install LibreOffice Impress or enable Windows PowerPoint", "partial")
+    if not libreoffice:
+        raise TalkError("No supported renderer found: install LibreOffice Impress", "partial")
+    profile = work_dir / "libreoffice-profile"
+    profile.mkdir(parents=True, exist_ok=True)
+    run_command([
+        libreoffice, "--headless", f"-env:UserInstallation={profile.resolve().as_uri()}",
+        "--convert-to", "pdf:impress_pdf_Export", "--outdir", str(render_dir), str(pptx_path),
+    ])
+    produced = render_dir / f"{pptx_path.stem}.pdf"
+    require(produced.is_file(), "LibreOffice did not produce the expected PDF")
+    shutil.copy2(produced, pdf_path)
+    version = run_command([libreoffice, "--version"], timeout=30).stdout.strip()
+    return {"renderer": "LibreOffice Impress", "version": version, "pdf": str(pdf_path)}
 
 
 def render_pngs(pdf_path: Path, preview_dir: Path, expected_pages: int) -> list[Path]:

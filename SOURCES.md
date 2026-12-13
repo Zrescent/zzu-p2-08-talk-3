@@ -27,6 +27,6 @@
 - 许可证：所读 `COPYING.MPL` 为 Mozilla Public License 2.0；所读源码文件另含 Apache License 2.0 历史通知，仓库其他组件可有不同许可。
 - 核验文件：`README.md`、`COPYING.MPL`、`desktop/source/app/dispatchwatcher.cxx`、`filter/source/pdf/pdfexport.cxx`。
 - 采用方式：如宿主已安装 LibreOffice Impress，则通过本机 `soffice`/`libreoffice` 命令导出真实 PDF；不复制源码、不捆绑二进制。
-- 限制：不同版本、字体和平台可能改变换行与版式，必须核对实际 PDF/PNG。本机自测使用 Microsoft PowerPoint 16.0，LibreOffice 路径未作本机运行验证。
+- 限制：不同版本、字体和平台可能改变换行与版式，必须核对实际 PDF/PNG。本机未安装 LibreOffice；当前版本仅以明示的命令契约测试替身检查调用和后续 PDF→PNG 链路，未将其作为真实 LibreOffice 渲染证据。
 
 完整开发期检索与核验记录保留在参赛工作目录的 `checks/github-references.md`，该开发记录及自测产物不属于公开 Skill 包。

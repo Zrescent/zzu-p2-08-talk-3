@@ -46,7 +46,7 @@ python /skills/weekly-skill/scripts/build_deck.py \
   --output-dir /app/output
 ```
 
-脚本从计划指定的真实 `.pptx` 原稿/模板开始，保留母版、版式、主题和页面尺寸，按指定版式新增页面并填写标题、正文或原生表格，写入讲稿和证据备注。它同时生成首版、证据文件、问答、版本记录及初版 `result.json`，随后尝试用 LibreOffice 或 Windows PowerPoint 导出真实 PDF，再由 PDF 生成逐页 PNG。
+脚本从计划指定的真实 `.pptx` 原稿/模板开始，保留母版、版式、主题和页面尺寸，按指定版式新增页面并填写标题、正文或原生表格，写入讲稿和证据备注。它同时生成首版、证据文件、问答、版本记录及初版 `result.json`，随后仅尝试通过宿主已有的 LibreOffice Impress（`soffice` 或 `libreoffice`）导出真实 PDF，再由 PDF 生成逐页 PNG。正式包不调用 PowerShell、Windows PowerPoint COM 或包外渲染脚本；缺少 LibreOffice 时保留 PPTX、证据文件和 `partial` 结果。
 
 不得把来源未核验的脚本复制到材料目录或执行。不要调用 PPTAgent 的动态代码执行器。字体、溢出和母版继承不能仅凭文件存在判定通过。
 
@@ -83,4 +83,4 @@ python /skills/weekly-skill/scripts/compare_plans.py \
 
 `result.json` 必须原样保留 `case_id` 和 `output_contract`，并记录状态、实际文件、来源定位、限制、不确定性、版本、修改和人工确认事项。文件清单由实际产物计算，不列不存在的文件。版本记录至少包含真实模板/原稿散列、工作首版、交付版散列、变更理由、未改内容和回退方法。
 
-预期正常输出包括 `presentation.pptx`、`presentation.pdf`、`preview/slide-*.png`、`evidence.json`、`speaker_notes.md`、`qa.md`、`versions.json`、`validation.json` 和 `result.json`；契约指定其他合法文件名时，以契约及计划为准。
+渲染成功时，预期正常输出包括 `presentation.pptx`、`presentation.pdf`、`preview/slide-*.png`、`evidence.json`、`speaker_notes.md`、`qa.md`、`versions.json`、`validation.json` 和 `result.json`；缺少 LibreOffice 时只列实际生成的 PPTX、证据与状态文件，并保持 `partial`。契约指定其他合法文件名时，以契约及计划为准。

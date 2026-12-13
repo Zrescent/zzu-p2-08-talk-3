@@ -14,12 +14,9 @@ python -m pip install -r /skills/weekly-skill/requirements.txt
 
 ## 真实渲染器
 
-至少需要以下一种本机演示软件：
+真实 PDF 导出仅使用宿主已安装的 LibreOffice Impress（`soffice` 或 `libreoffice`），以无界面方式运行。正式包不包含或调用 `.ps1`、PowerShell、Windows PowerPoint COM 及任何包外渲染脚本。
 
-1. Linux/macOS/Windows 上可调用的 LibreOffice Impress（`soffice` 或 `libreoffice`），以无界面方式导出 PDF；或
-2. Windows 上已安装并允许自动化的 Microsoft PowerPoint，通过包内 `scripts/render_powerpoint.ps1` 以只读、无窗口方式打开 PPTX 并导出 PDF。
-
-本题不捆绑或安装演示软件。渲染器缺失、权限受限或导出失败时，PPTX 和证据文件可以作为部分成果保留，但状态不得标为 `complete`。PNG 必须由交付 PPTX 导出的 PDF 生成，不能用另行绘制的示意图冒充真实预览。
+本题不捆绑或安装演示软件。渲染器缺失、权限受限或导出失败时，PPTX 和证据文件作为部分成果保留，结果明确标为 `partial`；不得改用未声明的包外脚本绕过该边界，也不得声称完整交付。PNG 必须由交付 PPTX 导出的 PDF 生成，不能用另行绘制的示意图冒充真实预览。
 
 ## 输入与限制
 
