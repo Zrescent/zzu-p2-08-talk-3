@@ -1,0 +1,11 @@
+{
+  "case_id": "minimal-synthetic-structure",
+  "audience": "熟悉研究领域但不了解本研究的同行",
+  "duration_minutes": 1,
+  "slide_count": 1,
+  "output_contract": {
+    "pptx": "presentation.pptx",
+    "pdf": "presentation.pdf",
+    "custom_field_must_survive": true
+  }
+}

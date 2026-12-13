@@ -1,0 +1,45 @@
+{
+  "plan_version": "1.0",
+  "case_id": "minimal-synthetic-structure",
+  "title": "结构示例（非正式案例答案）",
+  "language": "zh-CN",
+  "audience": {
+    "id": "peers",
+    "description": "熟悉研究领域但不了解本研究的同行",
+    "knowledge": "具备领域背景",
+    "objective": "理解一项有来源的主张"
+  },
+  "duration_seconds": 60,
+  "slide_count": 1,
+  "template_path": "/input/template.pptx",
+  "requirement_sources": [
+    {"field": "duration_seconds", "source_file": "case.json", "json_pointer": "/duration_minutes", "transform": "minutes_to_seconds"},
+    {"field": "slide_count", "source_file": "case.json", "json_pointer": "/slide_count", "transform": "none"},
+    {"field": "audience.description", "source_file": "case.json", "json_pointer": "/audience", "transform": "none"}
+  ],
+  "sources": [],
+  "facts": [],
+  "candidates": [
+    {"candidate_id": "C01", "fact_ids": [], "necessity": 1, "evidence_strength": 0, "time_cost_seconds": 20, "decision": "dropped", "reason": "结构示例不加入任何未经材料支持的领域背景"}
+  ],
+  "slides": [
+    {
+      "slide_id": "S01",
+      "layout": "Title Slide",
+      "title": "以实际材料替换此结构示例",
+      "narrative_role": "title",
+      "core_claim": "本页只演示字段结构，不构成学术主张",
+      "fact_ids": [],
+      "seconds": 60,
+      "on_slide": ["实际运行时读取真实模板、论文和输出契约"],
+      "table": null,
+      "speaker_script": "这是一段用于验证六十秒字段的结构化占位讲稿，实际任务必须依据真实材料重写，不得直接用于学术汇报。",
+      "transition": "结束结构示例，不引入新的学术事实。"
+    }
+  ],
+  "qa": [],
+  "limitations": ["本示例没有正式案例材料，只说明最小字段和调用方式。"],
+  "changes": [],
+  "unchanged": ["真实模板母版、主题和页面尺寸"],
+  "revision_history": [{"version": "v1", "reason": "最小结构验证"}]
+}
